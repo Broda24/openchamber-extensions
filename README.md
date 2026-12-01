@@ -8,6 +8,7 @@ Sammlung meiner Erweiterungen für OpenChamber. Jede Erweiterung liegt eigenstä
 | --- | --- | --- | --- |
 | **Ideenboard** (`ideenboard`) | Persönliches Kanban-Board für Ideen und aktuelle Arbeit | [README](extensions/ideenboard/README.md) | [GitHub-Releases](https://github.com/Broda24/openchamber-extensions/releases) |
 | **OpenCalendar** (`open-calendar`) | Lokaler Kalender mit KI-Eingabefeld und lesendem ICS-Import | [README](extensions/open-calendar/README.md) | [Release 0.2.2 herunterladen](https://github.com/Broda24/openchamber-extensions/releases/download/open-calendar-v0.2.2/open-calendar-0.2.2.zip) |
+| **Cronjobs** (`cronjobs`) | Zeigt Cronjobs, systemd-Timer und run-parts-Ordner des Servers an (nur lesend, mit lokalem Dienst) | [README](extensions/cronjobs/README.md) | [Release 0.1.0 herunterladen](https://github.com/Broda24/openchamber-extensions/releases/download/cronjobs-v0.1.0/cronjobs-0.1.0.zip) |
 
 Neue Erweiterungen werden als Geschwisterverzeichnisse ergänzt, zum Beispiel `extensions/meine-erweiterung/`. Die vorhandenen Unterordner sind voneinander unabhängig und teilen keine Nutzerdaten.
 

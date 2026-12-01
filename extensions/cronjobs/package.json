@@ -1,0 +1,43 @@
+{
+  "name": "openchamber-cronjobs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zeigt Cronjobs, systemd-Timer und run-parts-Ordner des Servers in OpenChamber an (nur lesend)",
+  "scripts": {
+    "build": "esbuild panel/app.js --bundle --format=iife --platform=browser --target=es2022 --outfile=panel/main.js && node --check service/main.js",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "npm run build && playwright test",
+    "package": "npm run build && python3 scripts/package.py",
+    "verify:install": "npm run package && node scripts/verify-install.mjs"
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "esbuild": "0.28.2"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.5.1"
+    },
+    "contributes": {
+      "panel": {
+        "id": "cronjobs",
+        "name": "Cronjobs",
+        "icon": "icon.svg",
+        "entry": "panel/index.html"
+      },
+      "page": true,
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "permissions": {
+          "exec": ["crontab", "systemctl"]
+        }
+      }
+    }
+  }
+}
