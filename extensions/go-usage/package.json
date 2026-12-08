@@ -1,0 +1,42 @@
+{
+  "name": "openchamber-go-usage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode-Go-Kontingent mit Tagesbudget, Prognose und Verlaufsdiagramm für OpenChamber",
+  "scripts": {
+    "build": "esbuild panel/app.js --bundle --format=iife --platform=browser --target=es2022 --outfile=panel/main.js && node --check service/main.js && node --check service/usage.js && node --check service/forecast.js && node --check service/history.js",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "npm run build && playwright test",
+    "package": "npm run build && python3 scripts/package.py"
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "esbuild": "0.28.2"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.5.1"
+    },
+    "contributes": {
+      "panel": {
+        "id": "go-usage",
+        "name": "OpenCode Go",
+        "icon": "icon.svg",
+        "entry": "panel/index.html"
+      },
+      "page": true,
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "permissions": {
+          "exec": ["opencode"]
+        }
+      }
+    }
+  }
+}
